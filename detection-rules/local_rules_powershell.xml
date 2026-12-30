@@ -1,0 +1,18 @@
+<!-- Custom Wazuh rules for the lab (add to /var/ossec/etc/rules/local_rules.xml on the manager).
+     Parent 91802 = default Windows PowerShell Event 4104 (script block) rule.
+     IDs must be unique: a duplicate ID silently breaks rules. -->
+<group name="windows,powershell,lab,">
+  <rule id="100202" level="10">
+    <if_sid>91802</if_sid>
+    <field name="win.eventdata.scriptBlockText" type="pcre2">(?i)(HoaxShell|TcpClient|Invoke-WebRequest)</field>
+    <description>Lab: suspicious PowerShell script block (HoaxShell-style beacon indicators)</description>
+    <mitre>
+      <id>T1059.001</id>
+    </mitre>
+  </rule>
+
+  <rule id="100210" level="3">
+    <if_sid>91802</if_sid>
+    <description>Lab: PowerShell Script Block Logging event (4104)</description>
+  </rule>
+</group>
